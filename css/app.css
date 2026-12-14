@@ -7,6 +7,11 @@
    (themes.css).
    ========================================================================== */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+/* nothing in the app can be selected or highlighted by a click, double-click, drag or long press;
+   text boxes (GitHub link, company name) still work normally */
+html,body,body *{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none;}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-select:text;user-select:text;-webkit-touch-callout:default;}
+input[type=checkbox],input[type=radio],input[type=range],input[type=submit],input[type=button]{-webkit-user-select:none;user-select:none;}
 [hidden]{display:none !important;}
 :root{
   --mono:"IBM Plex Mono",ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
