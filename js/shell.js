@@ -491,6 +491,17 @@ document.addEventListener("input", ev => {
   const el = ev.target;
   if (el.dataset.sciChg === "vol") { PREFS.vol = +el.value; setVolume(PREFS.vol); }
 });
+/* no text selection anywhere but text boxes. CSS does most of it; this also covers
+   Safari on iPad (trackpad or mouse cursor) and double-taps, which can ignore it */
+const isTextBox = n => { const el = n && (n.nodeType === 1 ? n : n.parentElement); return !!(el && el.closest("input,textarea,select,[contenteditable]")); };
+document.addEventListener("selectstart", ev => { if (!isTextBox(ev.target)) ev.preventDefault(); }, true);
+document.addEventListener("dragstart", ev => { if (!isTextBox(ev.target)) ev.preventDefault(); }, true);
+document.addEventListener("selectionchange", () => {
+  const sel = window.getSelection && window.getSelection();
+  if (sel && sel.rangeCount && !sel.isCollapsed && !isTextBox(sel.anchorNode) && !isTextBox(document.activeElement)) sel.removeAllRanges();
+});
+document.addEventListener("mousedown", ev => { if (ev.detail > 1 && !isTextBox(ev.target)) ev.preventDefault(); }, true);
+
 document.addEventListener("keydown", ev => {
   if (ev.key === "Escape") { if (!$id("sciModal").hidden) closeModal(); }
   if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); if (RUNNING && ghLinked()) ACT.ghsave(); else if (RUNNING) Game.save(); }
