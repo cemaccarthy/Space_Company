@@ -504,6 +504,8 @@ document.addEventListener("mousedown", ev => { if (ev.detail > 1 && !isTextBox(e
 
 document.addEventListener("keydown", ev => {
   if (ev.key === "Escape") { if (!$id("sciModal").hidden) closeModal(); }
+  /* P pauses (not while typing in a text box) */
+  if ((ev.key === "p" || ev.key === "P") && !ev.metaKey && !ev.ctrlKey && !ev.altKey && RUNNING && !isTextBox(ev.target)) { ev.preventDefault(); ACT.pause(); }
   if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); if (RUNNING && ghLinked()) ACT.ghsave(); else if (RUNNING) Game.save(); }
 });
 /* the game's own Bootstrap dialogs and tab changes */
