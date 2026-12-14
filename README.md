@@ -13,6 +13,8 @@ On iPhone or iPad, tap **Share → Add to Home Screen** for a full-screen app wi
 
 Every time you open the app, or come back to it after leaving even for a second, the **start menu** appears. The game is paused while you're away: **there is no offline progress**, and time only passes while the game is open on screen.
 
+**Save & quit** on the start menu saves your company (waiting for the GitHub upload to finish) and then shows a "safe to close" screen. iPhone and iPad don't let a web app close itself, so close it the usual way: swipe up from the bottom edge and flick Space Company Inc. away.
+
 ## Saving to GitHub
 
 As in Synapse Inc., the game's data lives in a GitHub repository you link. Export and import have been removed: the repository *is* the save.
